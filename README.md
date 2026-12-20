@@ -17,6 +17,7 @@ Search `index.html` for `PLACEHOLDER`:
 
 ## Publishing
 Every push to `main` uploads the site to the WebHouse hosting over FTP
-(`.github/workflows/deploy.yml`). Before the first run, add the repository secrets
-`FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`, and check that `server-dir`
-matches the web folder shown in the WebHouse SETUP panel.
+(`.github/workflows/deploy.yml`). Before the first run, add these repository secrets:
+`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` and `FTP_DIR` (the folder that serves
+beforeversailles.com, ending in `/`). The deploy only touches files inside `FTP_DIR`
+and never wipes the folder. Safest: use an FTP account limited to that one folder.
