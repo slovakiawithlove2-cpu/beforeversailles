@@ -1,0 +1,32 @@
+# Uploads the site to the WebHouse hosting over FTP on every push to main.
+# Before the first run, add three repository secrets on GitHub
+# (Settings > Secrets and variables > Actions):
+#   FTP_SERVER    e.g. ftp.beforeversailles.com (from the WebHouse SETUP panel)
+#   FTP_USERNAME  the FTP account name
+#   FTP_PASSWORD  the FTP account password
+name: Deploy to WebHouse
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Folder on the server that serves beforeversailles.com (check in the SETUP panel)
+          server-dir: ./www/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            logo-options/**
+            README.md
