@@ -481,3 +481,11 @@ main .pill-ghost:hover { background: #111; color: #fff; }
   .pill-lg { padding: 1.05rem 1.4rem; }
 }
 .hero .pill { text-shadow: none; }
+/* Hero: keep the content clear of the menu bar (top) and the scroll bar (bottom) */
+.hero { padding: 76px 0 72px; }
+.hero-content { padding-top: 0; }
+.overline { margin-top: clamp(1.5rem, 5vh, 3.5rem); margin-bottom: clamp(1rem, 3vh, 2rem); }
+/* scale the drawing and title with screen height so everything fits on short screens */
+.title-mark { width: min(380px, 72vw, 36vh); }
+.hero-word { font-size: clamp(3.2rem, min(11vw, 15vh), 10.5rem); margin-bottom: clamp(.6rem, 2vh, 1.4rem); }
+.hero-tagline { margin-bottom: clamp(1.2rem, 3.5vh, 2.4rem); }
