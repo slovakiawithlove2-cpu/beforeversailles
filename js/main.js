@@ -104,3 +104,21 @@ document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener('cli
   window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   history.replaceState(null, '', location.pathname);
 }));
+
+// "Contact us" form for the scenes: opens the visitor's email app with the message filled in
+const cf = document.getElementById('contact-form');
+if (cf) {
+  const form = cf.querySelector('form');
+  const err = cf.querySelector('.cf-error');
+  document.querySelectorAll('[data-open-form]').forEach(b => b.addEventListener('click', () => { err.hidden = true; cf.showModal(); }));
+  cf.querySelector('[data-close-form]').addEventListener('click', () => cf.close());
+  cf.addEventListener('click', e => { if (e.target === cf) cf.close(); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = form.name.value.trim(), email = form.email.value.trim(), msg = form.message.value.trim();
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.hidden = false; return; }
+    const body = `${msg}\n\nName: ${name}\nEmail: ${email}`;
+    window.location.href = 'mailto:hello@beforeversailles.com?subject=' + encodeURIComponent('Before Versailles: scenes enquiry') + '&body=' + encodeURIComponent(body);
+    cf.close();
+  });
+}

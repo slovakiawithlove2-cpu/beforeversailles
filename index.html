@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261220153047">
+  <link rel="stylesheet" href="css/styles.css?v=20261220162417">
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -179,7 +179,7 @@ M-10,200 H610 M240,205 H360 M232,210 H368 M40,210 H560"/></g>
     </div>
 
     <figure class="bleed wrap">
-      <img class="bleed-img" src="images/vaux.jpg" alt="The Château de Vaux-le-Vicomte seen across its gardens" loading="lazy" width="834" height="626">
+      <img class="bleed-img" src="images/vaux.jpg" alt="The Château de Vaux-le-Vicomte seen across its gardens" loading="lazy" width="595" height="446">
       <figcaption><span>Château de Vaux-le-Vicomte</span><span>Melun, France</span></figcaption>
     </figure>
 
@@ -227,22 +227,32 @@ M-10,200 H610 M240,205 H360 M232,210 H368 M40,210 H560"/></g>
         <button class="frame-img" data-full="images/scene-2-lg.jpg"><img src="images/scene-2-lg.jpg" alt="Nicolas Fouquet in an opulent antechamber" loading="lazy" width="1024" height="1024"></button>
         <figcaption><span class="frame-no">Sc. 02</span><span>Nicolas Fouquet in the opulent antechamber of the château.</span></figcaption>
       </figure>
-      <figure class="frame">
-        <button class="frame-img" data-full="images/scene-3-lg.jpg"><img src="images/scene-3-lg.jpg" alt="Le Vau, Le Brun and Le Nôtre holding plans, a palette and garden designs" loading="lazy" width="1024" height="1024"></button>
-        <figcaption><span class="frame-no">Sc. 03</span><span>The creators: Le Vau the architect, Le Brun the painter, Le Nôtre the landscape artist.</span></figcaption>
-      </figure>
-      <figure class="frame">
-        <button class="frame-img" data-full="images/scene-6-lg.jpg"><img src="images/scene-6-lg.jpg" alt="Marie showing dignitaries the building works at Vaux" loading="lazy" width="1024" height="1024"></button>
-        <figcaption><span class="frame-no">Sc. 06</span><span>Marie shows a group of dignitaries the development of Vaux.</span></figcaption>
-      </figure>
-      <figure class="frame">
-        <button class="frame-img" data-full="images/scene-9-lg.jpg"><img src="images/scene-9-lg.jpg" alt="The Cardinal appointing Fouquet beside the young Louis XIV" loading="lazy" width="1024" height="1024"></button>
-        <figcaption><span class="frame-no">Sc. 09</span><span>The Cardinal appoints Fouquet Superintendent of Finances, the young Louis XIV at his side.</span></figcaption>
-      </figure>
-      <figure class="frame">
-        <button class="frame-img" data-full="images/scene-10-lg.jpg"><img src="images/scene-10-lg.jpg" alt="Louis XIV addressing courtiers in a vast mirrored ballroom" loading="lazy" width="1024" height="1024"></button>
-        <figcaption><span class="frame-no">Sc. 10</span><span>In a vast ballroom, Louis XIV announces he will take total control of the state.</span></figcaption>
-      </figure>
+      <div class="reel-locked">
+        <div class="reel-ghosts" aria-hidden="true">
+        <figure class="frame frame-ghost">
+          <div class="frame-img"><img src="images/scene-3-ghost.jpg" alt="" loading="lazy" width="640" height="640"></div>
+          <figcaption><span class="frame-no">Sc. 03</span><span>The creators: Le Vau the architect, Le Brun the painter, Le Nôtre the landscape artist.</span></figcaption>
+        </figure>
+        <figure class="frame frame-ghost">
+          <div class="frame-img"><img src="images/scene-6-ghost.jpg" alt="" loading="lazy" width="640" height="640"></div>
+          <figcaption><span class="frame-no">Sc. 06</span><span>Marie shows a group of dignitaries the development of Vaux.</span></figcaption>
+        </figure>
+        <figure class="frame frame-ghost">
+          <div class="frame-img"><img src="images/scene-9-ghost.jpg" alt="" loading="lazy" width="640" height="640"></div>
+          <figcaption><span class="frame-no">Sc. 09</span><span>The Cardinal appoints Fouquet Superintendent of Finances, the young Louis XIV at his side.</span></figcaption>
+        </figure>
+        <figure class="frame frame-ghost">
+          <div class="frame-img"><img src="images/scene-10-ghost.jpg" alt="" loading="lazy" width="640" height="640"></div>
+          <figcaption><span class="frame-no">Sc. 10</span><span>In a vast ballroom, Louis XIV announces he will take total control of the state.</span></figcaption>
+        </figure>
+        </div>
+        <div class="locked-card">
+          <span class="chapter-label">More scenes</span>
+          <p class="locked-title">More of Act One, <em>on request.</em></p>
+          <p>For more information about the scenes, contact us.</p>
+          <button class="pill pill-solid" type="button" data-open-form>Contact us</button>
+        </div>
+      </div>
     </div>
     <p class="wrap credit reel-credit">Original concept artwork for <em>Before Versailles</em>. All rights reserved. Not to be reproduced without permission.</p>
   </section>
@@ -271,6 +281,7 @@ M-10,200 H610 M240,205 H360 M232,210 H368 M40,210 H560"/></g>
         <div class="lyrics lyrics-excerpt">
           <div>
             <p>Be careful, my love,<br>Your vision is too high.<br>The King may praise such splendour today,<br>Yet tomorrow ask why.<br>When greatness begins<br>To outshine the throne above,<br><em>Be careful, my love.</em></p>
+            <p class="lyrics-ghost" aria-hidden="true"><span>You’ve summoned every gifted hand,</span><span>The finest artists in the land.</span><span>Each painter, sculptor, mason, bard…</span></p>
           </div>
           <div>
             <p class="lyrics-note">An excerpt from the opening verse. The full lyric is available on request to producers and creative collaborators: <a href="mailto:hello@beforeversailles.com?subject=Be%20Careful%2C%20My%20Love%20lyric">hello@beforeversailles.com</a></p>
@@ -391,12 +402,26 @@ M-10,200 H610 M240,205 H360 M232,210 H368 M40,210 H560"/></g>
 
 <a href="#top" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
+<dialog class="contact-form" id="contact-form" aria-labelledby="cf-title">
+  <form method="dialog" class="cf-inner" novalidate>
+    <button class="cf-close" type="button" aria-label="Close" data-close-form>×</button>
+    <span class="chapter-label">Contact</span>
+    <h3 id="cf-title" class="cf-title">Ask about <em>the scenes.</em></h3>
+    <label>Your name<input name="name" type="text" autocomplete="name" required></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Message<textarea name="message" rows="4" required>I would like more information about the scenes of Before Versailles.</textarea></label>
+    <p class="cf-error" role="alert" hidden>Please fill in your name and a valid email address.</p>
+    <button class="pill pill-solid cf-send" type="submit">Send message</button>
+    <p class="cf-note">This opens your email app with the message ready to send to hello@beforeversailles.com.</p>
+  </form>
+</dialog>
+
 <dialog class="lightbox" id="lightbox">
   <button class="lightbox-close" aria-label="Close">×</button>
   <img src="" alt="">
   <p class="lightbox-caption"></p>
 </dialog>
 
-<script src="js/main.js?v=20261220153047"></script>
+<script src="js/main.js?v=20261220162417"></script>
 </body>
 </html>
