@@ -95,3 +95,11 @@ const fitFooter = () => {
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFooter);
 window.addEventListener('load', fitFooter);
 window.addEventListener('resize', fitFooter);
+
+// Back-to-top arrow and the BV logo: scroll smoothly to the very top
+// (the #top anchor is the fixed header, which browsers treat as "already in view")
+document.querySelectorAll('a[href="#top"]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  history.replaceState(null, '', location.pathname);
+}));
