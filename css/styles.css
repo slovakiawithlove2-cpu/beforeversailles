@@ -254,15 +254,15 @@ body { background: #fff; color: #111; font-weight: 300; font-size: 1rem; }
 .grain { display: none; }
 .hero .grain-local { position: absolute; inset: 0; }
 :root { --line: rgba(0,0,0,.12); }
-.muted { color: #6b6b6b; }
+.muted { color: rgba(17,17,17,.5); }
 
 /* headings: clean geometric sans */
 .display, .statement, .question p, .who, .glass h3, .contact-big, .player-title, .journey li { font-weight: 500; letter-spacing: -.03em; }
 .display { font-size: clamp(2.2rem, 4.6vw, 3.9rem); line-height: 1.05; color: #111; }
-.display em, .statement em, .lead em { font-style: normal; color: #9a9a9a; }
+.display em, .statement em, .lead em { font-style: normal; color: rgba(17,17,17,.4); }
 .lead { font-weight: 400; font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.5; color: #111; letter-spacing: -.01em; }
-.chapter-body p, .writer-grid p, .frame figcaption, .what { color: #444; }
-.chapter-label, .as, .frame-no, .bleed figcaption, .portrait figcaption { color: #8a8a8a; }
+.chapter-body p, .writer-grid p, .frame figcaption, .what { color: rgba(17,17,17,.78); }
+.chapter-label, .as, .frame-no, .bleed figcaption, .portrait figcaption { color: rgba(17,17,17,.5); }
 .chapter { border-top: 0; padding: clamp(5rem, 10vw, 9rem) 0; }
 .chapter + .chapter { border-top: 1px solid var(--line); }
 .chapter-no { -webkit-text-stroke: 0; color: #111; font-weight: 600; font-size: 1rem; letter-spacing: .1em; }
@@ -287,7 +287,7 @@ main .pill-ghost:hover { background: #111; color: #fff; }
 /* header: white bar once scrolled */
 .site-header.scrolled { background: rgba(255,255,255,.92); border-bottom: 1px solid var(--line); }
 .site-header.scrolled .nav-brand, .site-header.scrolled .nav-links a { color: #111; }
-.site-header.scrolled .nav-links a:not(.pill) { color: #555; }
+.site-header.scrolled .nav-links a:not(.pill) { color: rgba(17,17,17,.65); }
 .site-header.scrolled .nav-links a:not(.pill):hover { color: #111; }
 .site-header.scrolled .nav-toggle span { background: #111; }
 .nav-links a:not(.pill) { color: rgba(255,255,255,.8); }
@@ -319,22 +319,22 @@ main .pill-ghost:hover { background: #111; color: #fff; }
 .reel { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; overflow: visible; padding: 0; width: min(100% - 3rem, var(--wrap)); margin-inline: auto; }
 .reel-controls { display: none; }
 .scenes-head { grid-template-columns: 1fr 3fr; }
-.frame-img { aspect-ratio: 16 / 10; background: #eee; border-radius: 0; }
+.frame-img { aspect-ratio: 16 / 10; background: rgba(17,17,17,.06); border-radius: 0; }
 .frame-img img { filter: grayscale(1); }
 .frame figcaption { padding: .9rem 0 1.6rem; font-size: .9rem; }
 @media (max-width: 700px) { .reel { grid-template-columns: 1fr; } }
 
 /* music */
-.chapter-music { background: #f4f4f2; }
+.chapter-music { background: #fff; }
 .player { background: #fff; border-color: var(--line); border-radius: 10px; }
 .play { background: #111; color: #fff; opacity: 1; }
 .player-title { font-family: var(--sans); font-size: 1rem; }
-.player-sub { color: #777; }
+.player-sub { color: rgba(17,17,17,.5); }
 .bars i { background: rgba(0,0,0,.25); }
 .lyrics { font-family: var(--script); }
 .lyrics p { color: #111 !important; }
-.lyrics em { color: #8a8a8a; }
-.credit { color: #8a8a8a; }
+.lyrics em { color: rgba(17,17,17,.5); }
+.credit { color: rgba(17,17,17,.5); }
 
 /* cast */
 .credits { border-top: 1px solid #111; }
@@ -345,7 +345,7 @@ main .pill-ghost:hover { background: #111; color: #fff; }
 .writer-grid .lead { font-style: normal; }
 .journey { border-color: var(--line); }
 .journey li { font-family: var(--sans); font-size: 1.05rem; color: #111; }
-.journey li::before { background: #fff; color: #8a8a8a; }
+.journey li::before { background: #fff; color: rgba(17,17,17,.5); }
 
 /* support band: dark, image-backed */
 .chapter-support { background: #000; color: #fff; }
@@ -379,3 +379,25 @@ main .pill-ghost:hover { background: #111; color: #fff; }
 @media (max-width: 900px) { .chapter-head .chapter-no { font-size: 1rem; } }
 @media (max-width: 600px) { .overline { flex-direction: column; gap: .4rem; } .overline .dot { display: none; } }
 .writer-grid .lead { color: #111; }
+
+/* =========================================================
+   Final palette: two colours only, black (#111 / #000) and white.
+   Greys are black or white at lower opacity, not new colours.
+   Two fonts: Poppins (everything) + Instrument Serif (accents).
+   All photographs and scenes are shown in full colour.
+   ========================================================= */
+.slide { filter: saturate(1.05) contrast(1.05) brightness(.95); }
+.hero-shade { background:
+  radial-gradient(ellipse at 50% 48%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.2) 55%, rgba(0,0,0,.45) 100%),
+  linear-gradient(180deg, rgba(0,0,0,.45) 0%, transparent 22%, transparent 72%, rgba(0,0,0,.6) 100%); }
+.hero-content { text-shadow: 0 2px 30px rgba(0,0,0,.45); }
+.frame-img img, .frame-img:hover img, .bleed-img, .portrait img { filter: none; }
+.support-bg { filter: brightness(.5) blur(1px); }
+.chapter-support::before { background: linear-gradient(180deg, #000 0%, rgba(0,0,0,.45) 30%, rgba(0,0,0,.45) 70%, #000 100%); }
+
+.chapter-music { background: #fff; border-top: 1px solid rgba(17,17,17,.12); }
+.muted, .chapter-label, .as, .frame-no, .bleed figcaption, .portrait figcaption, .credit, .player-sub, .journey li::before { color: rgba(17,17,17,.5); }
+.display em, .statement em, .lead em, .lyrics em { color: rgba(17,17,17,.4); }
+.chapter-body p, .writer-grid p, .frame figcaption, .what { color: rgba(17,17,17,.78); }
+.frame-img { background: rgba(17,17,17,.06); }
+.overline, .hero-foot { color: rgba(255,255,255,.8); }
