@@ -71,3 +71,19 @@ if ('IntersectionObserver' in window && !reduce) {
 }
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Fit the footer title to the full width of the screen
+const footerWord = document.querySelector('.footer-word');
+const fitFooter = () => {
+  if (!footerWord) return;
+  footerWord.style.fontSize = '100px';
+  footerWord.style.display = 'inline-block';
+  footerWord.style.width = 'auto';
+  const w = footerWord.getBoundingClientRect().width;
+  footerWord.style.display = '';
+  footerWord.style.width = '';
+  footerWord.style.fontSize = (100 * document.documentElement.clientWidth / w * 0.98) + 'px';
+};
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFooter);
+window.addEventListener('load', fitFooter);
+window.addEventListener('resize', fitFooter);

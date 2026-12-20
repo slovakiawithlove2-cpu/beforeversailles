@@ -448,3 +448,12 @@ main .pill-ghost:hover { background: #111; color: #fff; }
 .nav-links a:not(.pill):hover::after, .nav-links a:not(.pill):focus-visible::after { transform: scaleX(1); }
 .nav-links a:not(.pill):hover { color: #fff; }
 .site-header.scrolled .nav-links a:not(.pill):hover { color: #111; }
+
+/* Footer title spans the full screen width (font size is fitted by js/main.js) */
+.footer-word { display: block; width: 100%; margin: 3rem 0 0; padding: 0; line-height: .78; white-space: nowrap; text-align: center; font-size: 17vw; transform: translateY(12%); }
+
+/* More room between the menu and the hero's top line */
+.hero-content { padding-top: clamp(5.5rem, 10vh, 8rem); }
+.overline { margin-bottom: 2rem; }
+.footer-word { transform: none; line-height: 1; margin: 2.5rem 0 0; padding-bottom: 1.5rem; }
+.footer-word { -webkit-text-stroke: 1px rgba(255,255,255,.4); }
