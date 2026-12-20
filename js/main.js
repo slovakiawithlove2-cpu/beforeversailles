@@ -16,11 +16,15 @@ const links = document.getElementById('nav-links');
 toggle.addEventListener('click', () => {
   const open = links.classList.toggle('open');
   toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  header.classList.toggle('menu-open', open);
   document.body.style.overflow = open ? 'hidden' : '';
 });
 links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   links.classList.remove('open');
   toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-label', 'Open menu');
+  header.classList.remove('menu-open');
   document.body.style.overflow = '';
 }));
 

@@ -505,3 +505,31 @@ main .pill-ghost:hover { background: #111; color: #fff; }
 .hero-content { flex: 1; justify-content: center; }
 .hero-foot { position: relative; left: auto; bottom: auto; transform: none; margin: clamp(1.5rem, 4vh, 3rem) auto clamp(1.2rem, 3vh, 2rem); }
 .footer-word { transform: none; line-height: .8; padding-bottom: .02em; }
+
+/* Footer title gradient: softer white */
+.footer-word { background: linear-gradient(180deg, rgba(255,255,255,.5) 0%, rgba(255,255,255,.22) 50%, #111 100%); -webkit-background-clip: text; background-clip: text; }
+
+/* "Support the show" button in the menu: text always stays visible on hover */
+.nav-links a.pill:hover { background: transparent; color: #fff; border-color: #fff; }
+.site-header.scrolled .nav-links a.pill:hover { background: #fff; color: #111; border-color: #111; }
+
+/* Mobile and tablet menu: stylised hamburger (one long line, one short) and a white X on a black menu */
+@media (max-width: 900px) {
+  .nav-toggle { width: 44px; height: 44px; }
+  .nav-toggle span { left: auto; right: 8px; height: 1.5px; background: #fff; transition: transform .35s var(--ease), width .35s var(--ease), top .35s var(--ease); }
+  .nav-toggle span:first-child { top: 17px; width: 28px; }
+  .nav-toggle span:last-child { top: 26px; width: 17px; }
+  .nav-toggle:hover span:last-child { width: 28px; }
+  .site-header.scrolled .nav-toggle span { background: #111; }
+
+  .site-header.menu-open, .site-header.menu-open.scrolled { background: #000; border-bottom-color: rgba(255,255,255,.12); backdrop-filter: none; }
+  .site-header.menu-open .nav-brand { color: #fff; }
+  .site-header.menu-open .nav-toggle span { background: #fff; width: 26px; top: 21px; }
+  .site-header.menu-open .nav-toggle span:first-child { transform: rotate(45deg); }
+  .site-header.menu-open .nav-toggle span:last-child { transform: rotate(-45deg); }
+
+  .nav-links { background: #000; }
+  .nav-links a:not(.pill), .site-header.scrolled .nav-links a:not(.pill) { color: #fff; font-family: var(--script); font-weight: 600; font-size: 2.3rem; letter-spacing: 0; text-transform: none; }
+  .nav-links a.pill, .site-header.scrolled .nav-links a.pill { background: #fff; color: #000; border-color: #fff; margin-top: 1rem; }
+  .nav-links a.pill:hover, .site-header.scrolled .nav-links a.pill:hover { background: transparent; color: #fff; border-color: #fff; }
+}
