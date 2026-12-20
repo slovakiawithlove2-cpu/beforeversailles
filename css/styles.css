@@ -410,3 +410,7 @@ main .pill-ghost:hover { background: #111; color: #fff; }
 .hero-tagline { color: rgba(255,255,255,.92); }
 .overline { color: rgba(255,255,255,.9); }
 .hero .pill-ghost { background: rgba(0,0,0,.28); border-color: rgba(255,255,255,.8); backdrop-filter: blur(6px); }
+
+/* Palace drawing: larger, bolder lines */
+.title-mark { width: min(380px, 72vw); filter: drop-shadow(0 2px 12px rgba(0,0,0,.45)); }
+.mark-lines { stroke-width: 1.9; }
