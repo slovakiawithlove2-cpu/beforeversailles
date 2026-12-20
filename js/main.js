@@ -2,7 +2,11 @@
 
 // Header turns solid after scrolling
 const header = document.querySelector('.site-header');
-const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+const toTop = document.querySelector('.to-top');
+const onScroll = () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+  if (toTop) toTop.classList.toggle('show', window.scrollY > 80);
+};
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
