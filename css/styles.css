@@ -383,7 +383,7 @@ main .pill-ghost:hover { background: #111; color: #fff; }
 /* =========================================================
    Final palette: two colours only, black (#111 / #000) and white.
    Greys are black or white at lower opacity, not new colours.
-   Two fonts: Poppins (everything) + Instrument Serif (accents).
+   Two fonts: Poppins (body) + Cormorant Garamond (headings, accents).
    All photographs and scenes are shown in full colour.
    ========================================================= */
 .slide { filter: saturate(1.05) contrast(1.05) brightness(.95); }
