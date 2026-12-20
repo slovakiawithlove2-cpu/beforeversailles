@@ -5,6 +5,8 @@ Plain HTML, CSS and a little JavaScript. No build step: open `index.html` in a b
 
 ## Files
 - `index.html`: the whole one-page site
+- `copyright.html`: Copyright & Intellectual Property page (linked from the footer)
+- `robots.txt`, `sitemap.xml`: search engines welcome; AI-training crawlers opted out
 - `css/styles.css`: styles (colours and fonts are at the top)
 - `js/main.js`: mobile menu, image lightbox, scroll effects
 - `images/`: logo, photos and Act One storyboard images
@@ -25,3 +27,6 @@ One-time setup:
    - four `A` records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
    - one `CNAME` record for `www`: slovakiawithlove2-cpu.github.io
    - remove any old `A`/`AAAA` records for `@` and `www` that point at the WebHouse server
+
+## Keep private material out of this repo
+This repo is public and every file in it is served on the website. Never commit scripts, full lyrics, recordings, contracts or the IP register here.

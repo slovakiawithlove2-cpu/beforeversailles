@@ -1,0 +1,18 @@
+# Search engines are welcome to index this site.
+User-agent: *
+Allow: /
+
+# Opt out of crawlers that collect content to train AI models.
+# (This does not affect Google or Bing search results.)
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: Applebot-Extended
+User-agent: PerplexityBot
+Disallow: /
+
+Sitemap: https://beforeversailles.com/sitemap.xml

@@ -533,3 +533,24 @@ main .pill-ghost:hover { background: #111; color: #fff; }
   .nav-links a.pill, .site-header.scrolled .nav-links a.pill { background: #fff; color: #000; border-color: #fff; margin-top: 1rem; }
   .nav-links a.pill:hover, .site-header.scrolled .nav-links a.pill:hover { background: transparent; color: #fff; border-color: #fff; }
 }
+
+/* ---------- Copyright notices (discreet) ---------- */
+.footer-link { color: rgba(255,255,255,.75); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.3); padding-bottom: 1px; transition: border-color .3s; }
+.footer-link:hover { border-color: #fff; color: #fff; }
+.footer-legal { margin-top: 1.2rem; }
+.footer-legal p { font-size: .74rem; line-height: 1.6; color: rgba(255,255,255,.45); max-width: 78ch; margin: 0 0 .5rem; }
+.reel-credit { font-size: .72rem; margin-top: 1.4rem !important; }
+@media (max-width: 600px) { .footer-row { flex-direction: column; gap: .6rem; } }
+
+/* ---------- Plain text pages (Copyright & IP) ---------- */
+.legal-page { padding: 9rem 0 5rem; }
+.legal-page .display { margin-bottom: 1.5rem; }
+.legal-body { max-width: 68ch; }
+.legal-body h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 2.6rem 0 .8rem; line-height: 1.2; }
+.legal-body p, .legal-body li { line-height: 1.75; margin: 0 0 1rem; }
+.legal-body ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+.legal-body a { color: inherit; }
+.legal-back { display: inline-block; margin-top: 2.5rem; }
+@media (max-width: 600px) { .legal-page { padding: 7rem 0 3.5rem; } }
+.legal-body h2 { font-family: "Cormorant Garamond", serif !important; font-weight: 600; letter-spacing: 0; }
+.legal-body .reveal { opacity: 1 !important; transform: none !important; }

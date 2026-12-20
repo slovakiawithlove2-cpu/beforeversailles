@@ -4,7 +4,7 @@
 const header = document.querySelector('.site-header');
 const toTop = document.querySelector('.to-top');
 const onScroll = () => {
-  header.classList.toggle('scrolled', window.scrollY > 40);
+  header.classList.toggle('scrolled', window.scrollY > 40 || document.body.classList.contains('page-plain'));
   if (toTop) toTop.classList.toggle('show', window.scrollY > 80);
 };
 window.addEventListener('scroll', onScroll, { passive: true });
@@ -41,7 +41,7 @@ if (slides.length > 1 && !reduce) {
     const s = slides[current];
     s.style.animation = 'none'; void s.offsetWidth; s.style.animation = '';
     s.classList.add('is-active');
-    slideNo.textContent = String(current + 1).padStart(2, '0');
+    if (slideNo) slideNo.textContent = String(current + 1).padStart(2, '0');
   }, 7000);
 }
 
@@ -56,6 +56,7 @@ document.querySelectorAll('.reel-controls .round').forEach(btn => {
 
 // Lightbox
 const box = document.getElementById('lightbox');
+if (box) {
 const boxImg = box.querySelector('img');
 const boxCap = box.querySelector('.lightbox-caption');
 document.querySelectorAll('.frame-img').forEach(btn => {
@@ -68,6 +69,7 @@ document.querySelectorAll('.frame-img').forEach(btn => {
 });
 box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
 box.addEventListener('click', e => { if (e.target === box) box.close(); });
+}
 
 // Reveal on scroll
 const els = document.querySelectorAll('.display, .lead, .statement, .question, .chapter-body > p, .cols p, .frame, .credit-row, .glass, .portrait, .journey li, .lyrics p, .player, .contact-big');
@@ -78,7 +80,6 @@ if ('IntersectionObserver' in window && !reduce) {
   els.forEach(el => { el.classList.add('reveal'); io.observe(el); });
 }
 
-document.getElementById('year').textContent = new Date().getFullYear();
 
 // Fit the footer title to the full width of the screen
 const footerWord = document.querySelector('.footer-word');
