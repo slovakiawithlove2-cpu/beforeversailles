@@ -605,3 +605,11 @@ main .pill-ghost:hover { background: #111; color: #fff; }
 @media (max-width: 600px) { .cf-send { align-self: stretch; justify-content: center; } }
 .contact-form .cf-send, .locked-card .pill { background: #111 !important; color: #fff !important; border-color: #111 !important; }
 .contact-form .cf-send:hover, .locked-card .pill:hover { background: #fff !important; color: #111 !important; }
+
+/* ---------- Story: ghosted ending after the chateau photo ---------- */
+.story-ghost { user-select: none; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.28) 40%, rgba(0,0,0,.08) 75%, transparent 100%);
+          mask-image: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.28) 40%, rgba(0,0,0,.08) 75%, transparent 100%); }
+.story-ghost > :nth-child(1) { filter: blur(.8px); }
+.story-ghost > :nth-child(2) { filter: blur(1.8px); }
+.story-ghost > :nth-child(3) { filter: blur(2.8px); }
