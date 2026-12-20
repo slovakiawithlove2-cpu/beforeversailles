@@ -489,3 +489,19 @@ main .pill-ghost:hover { background: #111; color: #fff; }
 .title-mark { width: min(380px, 72vw, 36vh); }
 .hero-word { font-size: clamp(3.2rem, min(11vw, 15vh), 10.5rem); margin-bottom: clamp(.6rem, 2vh, 1.4rem); }
 .hero-tagline { margin-bottom: clamp(1.2rem, 3.5vh, 2.4rem); }
+
+/* Footer title: sits flush on the bottom edge, filled with a white-to-black gradient */
+.site-footer { padding-bottom: 0; }
+.footer-word {
+  margin: 2.5rem 0 0; padding: 0; line-height: .74;
+  -webkit-text-stroke: 0; color: transparent;
+  background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.55) 45%, #111 100%);
+  -webkit-background-clip: text; background-clip: text;
+  transform: translateY(.06em);
+}
+
+/* Hero on every screen size: the scroll bar sits in the flow below the buttons, never on top */
+.hero { height: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding: 76px 0 0; }
+.hero-content { flex: 1; justify-content: center; }
+.hero-foot { position: relative; left: auto; bottom: auto; transform: none; margin: clamp(1.5rem, 4vh, 3rem) auto clamp(1.2rem, 3vh, 2rem); }
+.footer-word { transform: none; line-height: .8; padding-bottom: .02em; }
