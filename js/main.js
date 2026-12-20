@@ -1,4 +1,10 @@
-// Before Versailles · small enhancements (site works without JS)
+// Before Versailles · small enhancements (the site works without JS)
+
+// Header turns solid after scrolling
+const header = document.querySelector('.site-header');
+const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 // Mobile menu
 const toggle = document.querySelector('.nav-toggle');
@@ -6,36 +12,62 @@ const links = document.getElementById('nav-links');
 toggle.addEventListener('click', () => {
   const open = links.classList.toggle('open');
   toggle.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
 });
 links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   links.classList.remove('open');
   toggle.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
 }));
 
-// Lightbox for storyboard scenes
+// Hero slideshow
+const slides = document.querySelectorAll('.hero .slide');
+const slideNo = document.getElementById('slide-no');
+let current = 0;
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (slides.length > 1 && !reduce) {
+  setInterval(() => {
+    slides[current].classList.remove('is-active');
+    current = (current + 1) % slides.length;
+    // restart the slow zoom on the incoming slide
+    const s = slides[current];
+    s.style.animation = 'none'; void s.offsetWidth; s.style.animation = '';
+    s.classList.add('is-active');
+    slideNo.textContent = String(current + 1).padStart(2, '0');
+  }, 7000);
+}
+
+// Storyboard reel arrows
+const reel = document.querySelector('.reel');
+document.querySelectorAll('.reel-controls .round').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const step = reel.querySelector('.frame').offsetWidth + 24;
+    reel.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
+  });
+});
+
+// Lightbox
 const box = document.getElementById('lightbox');
 const boxImg = box.querySelector('img');
 const boxCap = box.querySelector('.lightbox-caption');
-document.querySelectorAll('.scene-img').forEach(btn => {
+document.querySelectorAll('.frame-img').forEach(btn => {
   btn.addEventListener('click', () => {
-    const img = btn.querySelector('img');
     boxImg.src = btn.dataset.full;
-    boxImg.alt = img.alt;
-    boxCap.textContent = btn.closest('figure').querySelector('figcaption').textContent;
+    boxImg.alt = btn.querySelector('img').alt;
+    boxCap.textContent = btn.closest('figure').querySelector('figcaption span:last-child').textContent;
     box.showModal();
   });
 });
 box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
 box.addEventListener('click', e => { if (e.target === box) box.close(); });
 
-// Gentle reveal on scroll
-const els = document.querySelectorAll('.section h2, .section p, .scene, .card, .way, .lyrics, figure, blockquote');
-if ('IntersectionObserver' in window) {
+// Reveal on scroll
+const els = document.querySelectorAll('.display, .lead, .statement, .question, .chapter-body > p, .cols p, .frame, .credit-row, .glass, .portrait, .journey li, .lyrics p, .player, .contact-big');
+if ('IntersectionObserver' in window && !reduce) {
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-  }), { rootMargin: '0px 0px -8% 0px' });
+  }), { rootMargin: '0px 0px -10% 0px' });
   els.forEach(el => { el.classList.add('reveal'); io.observe(el); });
 }
 
-// Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
