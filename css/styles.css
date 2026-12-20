@@ -554,3 +554,9 @@ main .pill-ghost:hover { background: #111; color: #fff; }
 @media (max-width: 600px) { .legal-page { padding: 7rem 0 3.5rem; } }
 .legal-body h2 { font-family: "Cormorant Garamond", serif !important; font-weight: 600; letter-spacing: 0; }
 .legal-body .reveal { opacity: 1 !important; transform: none !important; }
+
+/* Lyrics excerpt note */
+.lyrics-excerpt { align-items: end; }
+.lyrics-note { font-size: .85rem; line-height: 1.7; color: rgba(17,17,17,.5); max-width: 34ch; }
+.lyrics-note a { color: inherit; }
+.lyrics .lyrics-note { font-family: var(--sans, "Poppins", sans-serif); font-weight: 400; color: rgba(17,17,17,.5) !important; font-size: .85rem; margin: 0 !important; }
