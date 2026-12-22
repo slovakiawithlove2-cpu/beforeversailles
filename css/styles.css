@@ -613,3 +613,9 @@ main .pill-ghost:hover { background: #111; color: #fff; }
 .story-ghost > :nth-child(1) { filter: blur(.8px); }
 .story-ghost > :nth-child(2) { filter: blur(1.8px); }
 .story-ghost > :nth-child(3) { filter: blur(2.8px); }
+
+/* ---------- Story: first three lines readable, then the text fades ---------- */
+.cols.story-fade { columns: 1; max-height: 14em; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 5.1em, rgba(0,0,0,.3) 6.9em, rgba(0,0,0,.1) 10em, transparent 14em);
+          mask-image: linear-gradient(180deg, #000 0, #000 5.1em, rgba(0,0,0,.3) 6.9em, rgba(0,0,0,.1) 10em, transparent 14em); }
+.story-fade p:nth-child(n+3) { filter: blur(2px); user-select: none; }
